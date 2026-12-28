@@ -4,7 +4,7 @@ Cambiador de voz para Windows. Te pone la voz más grave o más aguda en tiempo 
 
 ## Instalar
 
-Descarga `Instalar Vozkin.exe` desde Releases y ábrelo. La primera vez te pide instalar un micrófono virtual, dale a que sí.
+Descarga `Vozkin.exe` desde Releases y ábrelo. La primera vez te pide instalar un micrófono virtual, dale a que sí.
 
 Después, en la app donde quieras usar la voz, elige `CABLE Output` como micrófono.
 
