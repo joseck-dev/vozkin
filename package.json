@@ -1,0 +1,52 @@
+{
+  "name": "vozkin",
+  "productName": "Vozkin",
+  "version": "1.0.0",
+  "description": "Voz más grave o más aguda en tiempo real, conservando el timbre",
+  "type": "module",
+  "main": "main.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.vozkin.app",
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "src/**"
+    ],
+    "win": {
+      "icon": "src/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "electronLanguages": [
+      "es",
+      "en-US"
+    ],
+    "portable": {
+      "artifactName": "Vozkin (portable).exe"
+    },
+    "nsis": {
+      "artifactName": "Instalar Vozkin.exe",
+      "createDesktopShortcut": "always",
+      "shortcutName": "Vozkin"
+    },
+    "extraResources": [
+      {
+        "from": "vendor",
+        "to": "vendor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob: mediastream:">
+  <title>Vozkin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4M6 7v10M10 3v18M14 8v8M18 5v14M22 10v4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.500" y="2" width="7" height="13" rx="3.500" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.500 22h7"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19.500 5.500a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-phones" viewBox="0 0 24 24"><path d="M3 17v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="14" width="4.500" height="7.500" rx="2" fill="currentColor"/><rect x="16.500" y="14" width="4.500" height="7.500" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><rect x="5.500" y="2" width="7" height="13" rx="3.500" fill="currentColor"/><path d="M2 11a7 7 0 0 0 14 0M9 18v4M5.500 22h7M18.500 8a6 6 0 0 1 0 6M21.500 6a10 10 0 0 1 0 10"/></symbol>
+    <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.500" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  </svg>
+
+  <header><img src="icon.svg" alt=""><h1>Vozkin</h1></header>
+
+  <main>
+    <section class="hero">
+      <canvas id="hero" aria-hidden="true"></canvas>
+      <div class="dial"><output id="value" for="pitch">0</output><span id="unit">semitonos</span></div>
+    </section>
+
+    <section class="panel sliders">
+      <div class="head"><label for="pitch">Pitch</label><span id="hint"></span></div>
+      <input id="pitch" type="range" min="-12" max="12" step="0.5" value="0">
+      <div class="scale"><span>Grave</span><button id="reset" tabindex="-1">Normal</button><span>Aguda</span></div>
+      <div class="head"><label for="timbre">Timbre <svg><use href="#i-wave"/></svg></label></div>
+      <input id="timbre" type="range" min="0" max="0.7" step="0.05">
+      <div class="scale"><span>El mío</span><span></span><span>Acompaña al tono</span></div>
+    </section>
+
+    <section class="actions">
+      <button id="power" aria-pressed="false">Activar</button>
+      <button id="test"><svg><use href="#i-rec"/></svg>Grabar prueba</button>
+    </section>
+
+    <p class="pill"><svg><use href="#i-wave"/></svg><span id="status" role="status"></span></p>
+
+    <section class="cards">
+      <div class="panel devices">
+        <label for="mic">Tu micrófono</label>
+        <div class="select"><svg><use href="#i-mic"/></svg><select id="mic"></select><svg><use href="#i-down"/></svg></div>
+        <label for="out">Enviar la voz a</label>
+        <div class="select"><svg><use href="#i-speaker"/></svg><select id="out"></select><svg><use href="#i-down"/></svg></div>
+      </div>
+      <div class="panel toggles">
+        <label><svg><use href="#i-phones"/></svg><span>Escucharme (usa auriculares)</span><input id="monitor" type="checkbox" role="switch"></label>
+        <label><svg><use href="#i-voice"/></svg><span>Usar mi voz original</span><input id="bypass" type="checkbox" role="switch"></label>
+      </div>
+    </section>
+
+    <footer>
+      <p id="route"></p>
+      <div id="conflict" hidden>
+        <span>Voicemod está abierto y mezcla tu voz real con la cambiada.</span>
+        <button id="closeVoicemod">Cerrar Voicemod</button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="setup">
+    <h2 id="setupTitle"></h2>
+    <p id="setupText"></p>
+    <button id="setupGo">Instalar micrófono virtual</button>
+    <button id="setupClose">Ahora no</button>
+    <p id="credit">Se instala VB-CABLE, de VB-Audio (<a href="https://vb-audio.com/Cable/" target="_blank">www.vb-cable.com</a>). Es donationware: toda aportación es bienvenida.</p>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
